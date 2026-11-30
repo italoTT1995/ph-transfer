@@ -262,12 +262,28 @@ body {
 
 /* Ambient Lighting, Atmospheric Depth & Fluidity (Item 7 & 8 da Penha - Tons de Azul Nobre) */
 .ambient-glow-blue {
-  background: radial-gradient(ellipse 75% 60% at 50% 40%, rgba(0, 119, 182, 0.25) 0%, rgba(2, 62, 138, 0.10) 55%, transparent 85%);
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(0, 130, 200, 0.36) 0%,
+    rgba(2, 78, 158, 0.22) 32%,
+    rgba(2, 48, 110, 0.08) 60%,
+    transparent 82%
+  );
+  filter: blur(18px);
+  transform: translateZ(0);
   pointer-events: none;
 }
 
 .ambient-glow-amber {
-  background: radial-gradient(ellipse 75% 60% at 50% 40%, rgba(245, 158, 11, 0.20) 0%, rgba(180, 83, 9, 0.07) 55%, transparent 85%);
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(245, 165, 36, 0.30) 0%,
+    rgba(195, 100, 15, 0.16) 32%,
+    rgba(130, 58, 10, 0.05) 60%,
+    transparent 82%
+  );
+  filter: blur(18px);
+  transform: translateZ(0);
   pointer-events: none;
 }
 
