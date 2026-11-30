@@ -584,7 +584,7 @@
   <!-- ========================================================================= -->
   <section id="essenza" class="py-16 sm:py-24 lg:py-32 relative bg-[#08080c] overflow-hidden">
     <div class="section-divider-fluid"></div>
-    <div class="absolute top-12 left-1/3 -translate-x-1/2 w-[1100px] h-[500px] ambient-glow-amber"></div>
+    <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[1150px] h-[460px] ambient-glow-blue"></div>
     <div class="absolute bottom-10 right-1/4 w-[950px] h-[400px] ambient-glow-blue"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
       
@@ -605,17 +605,17 @@
         </p>
       </div>
 
-      <!-- Cinco Elementos Interativos que Transformam Cada Trajeto -->
+      <!-- Quatro Elementos Interativos que Transformam Cada Trajeto -->
       <div>
         <div class="mb-8 flex items-center justify-between flex-wrap gap-4">
-          <span class="text-xs uppercase tracking-[0.2em] font-semibold text-zinc-400">Cinco itens. Uma experiência inteira.</span>
+          <span class="text-xs uppercase tracking-[0.2em] font-semibold text-zinc-400">Quatro itens. Uma experiência inteira.</span>
           <span class="text-[11px] text-[#48CAE4] flex items-center gap-1.5 font-medium">
             <span class="w-1.5 h-1.5 rounded-full bg-[#00B4D8] animate-pulse"></span>
             <span>Clique nos itens para ver fotos e detalhes de cada mimo</span>
           </span>
         </div>
         
-        <div class="flex md:grid md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-6 overflow-x-auto no-scrollbar pb-3 md:pb-0 snap-x" id="essenza-cards">
+        <div class="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 overflow-x-auto md:overflow-visible no-scrollbar py-3 px-2 -mx-2 snap-x" id="essenza-cards">
           
           <!-- Item 01: Café -->
           <div class="essenza-card active glass-panel p-5 sm:p-6 rounded-2xl shrink-0 w-[240px] sm:w-[260px] md:w-auto snap-start flex flex-col justify-between group hover:border-white/40 transition-all duration-300 cursor-pointer border-white/50 bg-white/10 shadow-lg scale-[1.02] ring-1 ring-white/20" data-essenza-index="0">
@@ -631,7 +631,9 @@
             </div>
             <div class="pt-4 border-t border-white/10 mt-4 flex items-center justify-between text-[11px] text-zinc-400">
               <span class="essenza-hint text-[#90E0EF] font-medium">Ativo agora</span>
-              <span>☕</span>
+              <svg class="w-4 h-4 text-zinc-300 group-hover:text-[#90E0EF] transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a3 3 0 0 1 0 6h-1M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Zm3-4v2m4-2v2m4-2v2"/>
+              </svg>
             </div>
           </div>
 
@@ -649,7 +651,9 @@
             </div>
             <div class="pt-4 border-t border-white/10 mt-4 flex items-center justify-between text-[11px] text-zinc-400">
               <span class="essenza-hint">Clique para ver</span>
-              <span>💧</span>
+              <svg class="w-4 h-4 text-zinc-400 group-hover:text-[#90E0EF] transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
             </div>
           </div>
 
@@ -667,7 +671,9 @@
             </div>
             <div class="pt-4 border-t border-white/10 mt-4 flex items-center justify-between text-[11px] text-zinc-400">
               <span class="essenza-hint">Clique para ver</span>
-              <span>🍫</span>
+              <svg class="w-4 h-4 text-zinc-400 group-hover:text-[#90E0EF] transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8H4v-8M2 7h20v5H2V7Zm10 0v13M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/>
+              </svg>
             </div>
           </div>
 
@@ -685,25 +691,9 @@
             </div>
             <div class="pt-4 border-t border-white/10 mt-4 flex items-center justify-between text-[11px] text-zinc-400">
               <span class="essenza-hint">Clique para ver</span>
-              <span>⚡</span>
-            </div>
-          </div>
-
-          <!-- Item 05: Trilha Sonora -->
-          <div class="essenza-card glass-panel p-5 sm:p-6 rounded-2xl shrink-0 w-[240px] sm:w-[260px] md:w-auto snap-start flex flex-col justify-between group hover:border-white/40 transition-all duration-300 cursor-pointer" data-essenza-index="4">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-sans text-zinc-500 essenza-num">05</span>
-                <span class="w-2 h-2 rounded-full bg-transparent essenza-dot"></span>
-              </div>
-              <h3 class="text-lg font-bold text-white tracking-tight">Trilha Sonora Ambiente</h3>
-              <p class="text-xs text-zinc-300 font-light leading-relaxed">
-                Música ambiente suave para relaxar ou trabalhar, customizada de acordo com seu gosto ou com silêncio absoluto.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/10 mt-4 flex items-center justify-between text-[11px] text-zinc-400">
-              <span class="essenza-hint">Clique para ver</span>
-              <span>🎵</span>
+              <svg class="w-4 h-4 text-zinc-400 group-hover:text-[#90E0EF] transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>
+              </svg>
             </div>
           </div>
 
@@ -719,7 +709,8 @@
             <div class="lg:col-span-6 space-y-6">
               <div class="flex items-center gap-5 flex-wrap">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-zinc-200">
-                  <span>☕ Experiência Gastronômica a Bordo</span>
+                  <svg class="w-3.5 h-3.5 text-[#90E0EF] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a3 3 0 0 1 0 6h-1M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Zm3-4v2m4-2v2m4-2v2"/></svg>
+                  <span>Experiência Gastronômica a Bordo</span>
                 </div>
                 <img 
                   src="assets/img/logo-cafe-santiago.png" 
@@ -773,7 +764,8 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-6 space-y-6">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#023E8A]/30 border border-[#0077B6]/40 text-xs text-[#90E0EF]">
-                <span>💧 Hidratação & Frescor</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                <span>Hidratação & Frescor</span>
               </div>
               <h3 class="text-2xl sm:text-4xl font-normal text-white tracking-tight leading-snug">
                 Hidratação na temperatura ideal: <span class="font-serif-italic">água mineral com e sem gás resfriada.</span>
@@ -807,7 +799,8 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-6 space-y-6">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#023E8A]/30 border border-[#0077B6]/40 text-xs text-[#90E0EF]">
-                <span>🍫 Mimos & Cortesia</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8H4v-8M2 7h20v5H2V7Zm10 0v13M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg>
+                <span>Mimos & Cortesia</span>
               </div>
               <h3 class="text-2xl sm:text-4xl font-normal text-white tracking-tight leading-snug">
                 Mimos gastronômicos: <span class="font-serif-italic">chocolates nobres e guloseimas selecionadas.</span>
@@ -841,7 +834,8 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-6 space-y-6">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#023E8A]/30 border border-[#0077B6]/40 text-xs text-[#90E0EF]">
-                <span>⚡ Conectividade & Produtividade</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+                <span>Conectividade & Produtividade</span>
               </div>
               <h3 class="text-2xl sm:text-4xl font-normal text-white tracking-tight leading-snug">
                 Sua rotina não para: <span class="font-serif-italic">Wi-Fi de alta velocidade e carregadores universais.</span>
@@ -865,40 +859,6 @@
               <div class="absolute bottom-4 left-4 right-4 p-3 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 flex items-center justify-between">
                 <span class="text-[11px] text-zinc-200 font-medium">Foto Real: Wi-Fi de alta velocidade e cabos a bordo</span>
                 <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-2.5 py-0.5 rounded border border-[#0077B6]/40">Wi-Fi & Cabos</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 4: Trilha Sonora Ambiente -->
-        <div class="essenza-slide col-start-1 row-start-1 w-full opacity-0 transition-opacity duration-500 pointer-events-none invisible" data-slide-index="4">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div class="lg:col-span-6 space-y-6">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#023E8A]/30 border border-[#0077B6]/40 text-xs text-[#90E0EF]">
-                <span>🎵 Conforto Acústico & Relaxamento</span>
-              </div>
-              <h3 class="text-2xl sm:text-4xl font-normal text-white tracking-tight leading-snug">
-                A atmosfera perfeita: <span class="font-serif-italic">trilha sonora suave ou silêncio absoluto.</span>
-              </h3>
-              <p class="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
-                Isolamento acústico de alto padrão e climatização digital perfeita. Conecte sua playlist favorita via Bluetooth, desfrute da nossa seleção de jazz e lounge sereno, ou simplesmente aproveite o silêncio da cabine para descansar.
-              </p>
-              <div class="p-4 rounded-xl border-l-2 border-[#0077B6] bg-white/5">
-                <p class="text-sm font-serif italic text-white leading-relaxed">
-                  "O som do silêncio ou a sua música favorita: no seu trajeto, quem escolhe o ritmo é você."
-                </p>
-                <span class="text-xs uppercase tracking-widest text-zinc-400 font-sans block mt-2">— Conforto acústico e climatização dual zone.</span>
-              </div>
-            </div>
-            <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl group">
-              <img 
-                src="assets/img/Foto_02_Interior_Banco_Sunset.jpg" 
-                alt="Interior acústico em couro nobre com luz do pôr do sol e tranquilidade a bordo" 
-                class="w-full h-80 sm:h-96 object-cover object-center transition-transform duration-700 group-hover:scale-105"
-              />
-              <div class="absolute bottom-4 left-4 right-4 p-3 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 flex items-center justify-between">
-                <span class="text-[11px] text-zinc-200 font-medium">Foto Real: Cabine com isolamento acústico</span>
-                <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-2.5 py-0.5 rounded border border-[#0077B6]/40">Som & Silêncio</span>
               </div>
             </div>
           </div>
