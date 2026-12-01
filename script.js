@@ -554,4 +554,67 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }, { passive: true });
   }
+
+  // 9. Formulário de Orçamento Rápido -> WhatsApp
+  const quoteForm = document.getElementById('quote-form');
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const origin = (document.getElementById('quote-origin')?.value || '').trim();
+      const destination = (document.getElementById('quote-destination')?.value || '').trim();
+      const dateVal = document.getElementById('quote-date')?.value || '';
+      const timeVal = document.getElementById('quote-time')?.value || '';
+      const passengers = document.getElementById('quote-passengers')?.value || '1';
+      const luggage = document.getElementById('quote-luggage')?.value || '0';
+      const flight = (document.getElementById('quote-flight')?.value || '').trim();
+
+      const lines = [
+        'Olá! Gostaria de solicitar um orçamento com a PH Transfer:',
+        origin ? `• Origem: ${origin}` : null,
+        destination ? `• Destino: ${destination}` : null,
+        dateVal ? `• Data: ${dateVal.split('-').reverse().join('/')}` : null,
+        timeVal ? `• Horário: ${timeVal}` : null,
+        `• Passageiros: ${passengers}`,
+        `• Malas: ${luggage}`,
+        flight ? `• Informações do Voo: ${flight}` : null
+      ].filter(Boolean);
+
+      const url = `https://wa.me/5531988851520?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  // 10. Controle de Som do Vídeo da Seção Diferenciais
+  const pedroVideo = document.getElementById('pedro-diferenciais-video');
+  const pedroSoundBtn = document.getElementById('pedro-video-sound-btn');
+  const pedroIconMuted = document.getElementById('pedro-sound-icon-muted');
+  const pedroIconUnmuted = document.getElementById('pedro-sound-icon-unmuted');
+  const pedroSoundLabel = document.getElementById('pedro-sound-label');
+
+  if (pedroVideo && pedroSoundBtn) {
+    const updateSoundUI = () => {
+      const isMuted = pedroVideo.muted;
+      if (pedroIconMuted) pedroIconMuted.classList.toggle('hidden', !isMuted);
+      if (pedroIconUnmuted) pedroIconUnmuted.classList.toggle('hidden', isMuted);
+      if (pedroSoundLabel) pedroSoundLabel.textContent = isMuted ? 'Ativar som' : 'Som ativo';
+      pedroSoundBtn.setAttribute('aria-label', isMuted ? 'Ativar som do vídeo' : 'Silenciar vídeo');
+    };
+
+    const toggleVideoSound = () => {
+      pedroVideo.muted = !pedroVideo.muted;
+      if (!pedroVideo.muted) {
+        pedroVideo.volume = 1;
+        pedroVideo.play().catch(() => {});
+      }
+      updateSoundUI();
+    };
+
+    pedroSoundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleVideoSound();
+    });
+
+    pedroVideo.addEventListener('click', toggleVideoSound);
+    updateSoundUI();
+  }
 });

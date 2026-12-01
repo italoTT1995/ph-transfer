@@ -558,18 +558,38 @@
           </div>
         </div>
 
-        <!-- Coluna Direita: Foto Real de Atendimento com Porta -->
+        <!-- Coluna Direita: Vídeo Real de Atendimento Executivo -->
         <div class="lg:col-span-5 relative">
           <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl group">
-            <img 
-              src="assets/img/reais/pedro-henrique-atendimento.jpg" 
-              alt="Pedro Henrique no atendimento executivo recepção PH Transfer" 
-              class="w-full h-[360px] sm:h-[460px] lg:h-[500px] object-cover object-top transition-transform duration-700 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-black/60 backdrop-blur-md border border-white/10">
-              <span class="text-[10px] uppercase tracking-wider text-zinc-300 font-semibold block">Atendimento Presencial · Foto Real</span>
-              <p class="text-xs text-white font-medium italic font-serif mt-1">"A diferença entre simplesmente oferecer um transporte e cuidar de toda a experiência."</p>
+            <video 
+              id="pedro-diferenciais-video"
+              src="assets/videos/pedro-henrique-atendimento.mp4" 
+              poster="assets/img/reais/pedro-henrique-atendimento.jpg"
+              autoplay 
+              muted 
+              loop 
+              playsinline 
+              preload="metadata"
+              aria-label="Vídeo real de atendimento executivo PH Transfer"
+              class="w-full h-[360px] sm:h-[460px] lg:h-[500px] object-cover object-center transition-transform duration-700 group-hover:scale-105 cursor-pointer"
+            ></video>
+            <button
+              id="pedro-video-sound-btn"
+              type="button"
+              aria-label="Ativar som do vídeo"
+              class="absolute top-4 right-4 z-20 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/70 hover:bg-black/90 backdrop-blur-md border border-white/20 text-xs font-medium text-white transition-all cursor-pointer shadow-lg"
+            >
+              <svg id="pedro-sound-icon-muted" class="w-4 h-4 text-zinc-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+              </svg>
+              <svg id="pedro-sound-icon-unmuted" class="w-4 h-4 text-[#90E0EF] shrink-0 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+              </svg>
+              <span id="pedro-sound-label">Ativar som</span>
+            </button>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 pointer-events-none">
+              <p class="text-xs text-white font-medium italic font-serif">"A diferença entre simplesmente oferecer um transporte e cuidar de toda a experiência."</p>
             </div>
           </div>
         </div>
@@ -1118,7 +1138,7 @@
                 rel="noopener noreferrer" 
                 class="fleet-reserve-btn w-full py-2.5 px-4 rounded-xl border border-white/15 hover:border-white text-zinc-200 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] text-xs font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 group/btn"
               >
-                <span>Reservar Veículo</span>
+                <span>Consultar Disponibilidade</span>
                 <span class="text-zinc-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
               </a>
             </div>
@@ -1167,8 +1187,8 @@
               <div class="flex items-center justify-between text-xs">
                 <span class="text-zinc-500 text-[11px] font-light">Disponibilidade:</span>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" class="fleet-color-btn active w-3 h-3 rounded-full bg-zinc-950 border border-white/80 ring-1 ring-white/50 transition-all cursor-pointer" title="Preto Ônix" data-color-name="1 Preto Ônix" data-color-param="Preto%20Ônix"></button>
-                  <button type="button" class="fleet-color-btn w-3 h-3 rounded-full bg-zinc-100 border border-transparent hover:border-white/60 transition-all cursor-pointer" title="Branco Polar" data-color-name="1 Branco Polar" data-color-param="Branco%20Polar"></button>
+                  <button type="button" class="fleet-color-btn active w-3 h-3 rounded-full bg-zinc-950 border border-white/80 ring-1 ring-white/50 transition-all cursor-pointer" title="Preto Ônix" data-color-name="1 Preto Ônix" data-color-param="Preto%20Ônix" data-color-img="assets/img/frota/toyota-corolla-cross-oficial.jpg"></button>
+                  <button type="button" class="fleet-color-btn w-3 h-3 rounded-full bg-zinc-100 border border-transparent hover:border-white/60 transition-all cursor-pointer" title="Branco Polar" data-color-name="1 Branco Polar" data-color-param="Branco%20Polar" data-color-img="assets/img/frota/toyota-corolla-cross-branco-oficial.jpg"></button>
                   <span class="fleet-color-label text-[11px] text-zinc-300 font-sans font-medium ml-1">1 Preto · 1 Branco</span>
                 </div>
               </div>
@@ -1179,7 +1199,7 @@
                 rel="noopener noreferrer" 
                 class="fleet-reserve-btn w-full py-2.5 px-4 rounded-xl border border-white/15 hover:border-white text-zinc-200 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] text-xs font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 group/btn"
               >
-                <span>Reservar Veículo</span>
+                <span>Consultar Disponibilidade</span>
                 <span class="text-zinc-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
               </a>
             </div>
@@ -1239,7 +1259,7 @@
                 rel="noopener noreferrer" 
                 class="fleet-reserve-btn w-full py-2.5 px-4 rounded-xl border border-white/15 hover:border-white text-zinc-200 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] text-xs font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 group/btn"
               >
-                <span>Reservar Veículo</span>
+                <span>Consultar Disponibilidade</span>
                 <span class="text-zinc-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
               </a>
             </div>
@@ -1252,7 +1272,7 @@
             <div>
               <!-- Topo: Categoria & Identificação Oficial -->
               <div class="p-5 pb-0 flex items-center justify-between text-[11px] tracking-wide">
-                <span class="text-xs uppercase tracking-[0.18em] text-zinc-400 font-medium">SUV Premium 7L</span>
+                <span class="text-xs uppercase tracking-[0.18em] text-zinc-400 font-medium">SUV Premium 7 Lugares</span>
                 <span class="text-zinc-500 font-sans font-medium text-[10px] tracking-wide">Táxi Oficial</span>
               </div>
 
@@ -1299,7 +1319,7 @@
                 rel="noopener noreferrer" 
                 class="fleet-reserve-btn w-full py-2.5 px-4 rounded-xl border border-white/15 hover:border-white text-zinc-200 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] text-xs font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 group/btn"
               >
-                <span>Reservar Veículo</span>
+                <span>Consultar Disponibilidade</span>
                 <span class="text-zinc-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
               </a>
             </div>
@@ -1359,7 +1379,7 @@
                 rel="noopener noreferrer" 
                 class="fleet-reserve-btn w-full py-2.5 px-4 rounded-xl border border-white/15 hover:border-white text-zinc-200 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] text-xs font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 group/btn"
               >
-                <span>Reservar Veículo</span>
+                <span>Consultar Disponibilidade</span>
                 <span class="text-zinc-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
               </a>
             </div>
@@ -1419,7 +1439,7 @@
                 rel="noopener noreferrer" 
                 class="fleet-reserve-btn w-full py-2.5 px-4 rounded-xl border border-white/15 hover:border-white text-zinc-200 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] text-xs font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 group/btn"
               >
-                <span>Reservar Veículo</span>
+                <span>Consultar Disponibilidade</span>
                 <span class="text-zinc-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
               </a>
             </div>
@@ -1468,8 +1488,8 @@
               <div class="flex items-center justify-between text-xs">
                 <span class="text-zinc-500 text-[11px] font-light">Disponibilidade:</span>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" class="fleet-color-btn active w-3 h-3 rounded-full bg-zinc-950 border border-white/80 ring-1 ring-white/50 transition-all cursor-pointer" title="Preto Ônix" data-color-name="1 Preto Ônix" data-color-param="Preto%20Ônix"></button>
-                  <button type="button" class="fleet-color-btn w-3 h-3 rounded-full bg-zinc-100 border border-transparent hover:border-white/60 transition-all cursor-pointer" title="Branco Diamante" data-color-name="1 Branco Diamante" data-color-param="Branco%20Diamante"></button>
+                  <button type="button" class="fleet-color-btn active w-3 h-3 rounded-full bg-zinc-950 border border-white/80 ring-1 ring-white/50 transition-all cursor-pointer" title="Preto Ônix" data-color-name="1 Preto Ônix" data-color-param="Preto%20Ônix" data-color-img="assets/img/frota/nissan-sentra-oficial.jpg"></button>
+                  <button type="button" class="fleet-color-btn w-3 h-3 rounded-full bg-zinc-100 border border-transparent hover:border-white/60 transition-all cursor-pointer" title="Branco Diamante" data-color-name="1 Branco Diamante" data-color-param="Branco%20Diamante" data-color-img="assets/img/frota/nissan-sentra-branco-oficial.jpg"></button>
                   <span class="fleet-color-label text-[11px] text-zinc-300 font-sans font-medium ml-1">1 Preto · 1 Branco</span>
                 </div>
               </div>
@@ -1480,7 +1500,7 @@
                 rel="noopener noreferrer" 
                 class="fleet-reserve-btn w-full py-2.5 px-4 rounded-xl border border-white/15 hover:border-white text-zinc-200 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] text-xs font-medium tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 group/btn"
               >
-                <span>Reservar Veículo</span>
+                <span>Consultar Disponibilidade</span>
                 <span class="text-zinc-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
               </a>
             </div>
@@ -1494,134 +1514,79 @@
 
       </div>
 
-      <!-- Grid de Categorias da Frota Oficial -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Grid de Categorias Sob Demanda da Frota -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        <!-- Categoria 1: Sedans Executivos -->
+        <!-- Categoria 1: Veículos Blindados -->
         <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between">
           <div class="space-y-3">
             <span class="text-xs font-sans font-semibold text-zinc-400 uppercase tracking-widest">Categoria 01</span>
-            <h4 class="text-lg font-bold text-white">Sedans Executivos</h4>
-            <p class="text-xs text-zinc-400 font-light leading-relaxed">
-              Elegância, discrição e conforto para compromissos profissionais, traslados e deslocamentos individuais.
-            </p>
-            <div class="pt-3 border-t border-white/10">
-              <span class="text-[11px] font-semibold text-white block">Modelo oficial:</span>
-              <span class="text-xs text-zinc-300 font-sans">Toyota Corolla 2023</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Categoria 2: SUVs de Luxo -->
-        <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between">
-          <div class="space-y-3">
-            <span class="text-xs font-sans font-semibold text-zinc-400 uppercase tracking-widest">Categoria 02</span>
-            <h4 class="text-lg font-bold text-white">SUVs</h4>
-            <p class="text-xs text-zinc-400 font-light leading-relaxed">
-              Mais espaço, versatilidade e conforto para viagens, famílias, turismo e deslocamentos com bagagem.
-            </p>
-            <div class="pt-3 border-t border-white/10">
-              <span class="text-[11px] font-semibold text-white block">Modelos oficiais:</span>
-              <span class="text-xs text-zinc-300 font-sans">Jeep Commander 2026<br/>Chery Tiggo 8 2025</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Categoria 3: Veículos Blindados -->
-        <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between">
-          <div class="space-y-3">
-            <span class="text-xs font-sans font-semibold text-zinc-400 uppercase tracking-widest">Categoria 03</span>
             <h4 class="text-lg font-bold text-white">Veículos Blindados</h4>
             <p class="text-xs text-zinc-400 font-light leading-relaxed">
-              Uma alternativa para demandas que exigem uma configuração específica de proteção balística certificada e discrição.
+              Segurança máxima com discrição absoluta. Veículos executivos com proteção balística certificada Nível III-A, vidros de alta transparência e condução defensiva para executivos, autoridades e famílias.
             </p>
             <div class="pt-3 border-t border-white/10">
               <span class="text-[11px] font-semibold text-white block">Configuração:</span>
-              <span class="text-xs text-zinc-300 font-sans">Blindagem Nível III-A</span>
+              <span class="text-xs text-zinc-300 font-sans">Blindagem Nível III-A · Sedans &amp; SUVs</span>
             </div>
           </div>
+          <a
+            href="https://wa.me/5531988851520?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado%20para%20Ve%C3%ADculos%20Blindados%20com%20a%20PH%20Transfer."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white hover:text-black text-white text-[11px] uppercase tracking-[0.12em] font-medium flex items-center justify-between transition-all duration-300 group/btn"
+          >
+            <span>Solicite um orçamento personalizado</span>
+            <span class="text-zinc-400 group-hover/btn:text-black group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
+          </a>
         </div>
 
-        <!-- Categoria 4: Ônibus e Micro-ônibus -->
+        <!-- Categoria 2: Vans Executivas -->
         <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between">
           <div class="space-y-3">
-            <span class="text-xs font-sans font-semibold text-zinc-400 uppercase tracking-widest">Categoria 04</span>
-            <h4 class="text-lg font-bold text-white">Ônibus & Micro-ônibus</h4>
+            <span class="text-xs font-sans font-semibold text-zinc-400 uppercase tracking-widest">Categoria 02</span>
+            <h4 class="text-lg font-bold text-white">Vans Executivas</h4>
             <p class="text-xs text-zinc-400 font-light leading-relaxed">
-              Soluções para grupos, eventos, comitivas e deslocamentos coletivos com coordenação operacional pontual.
+              Conforto e amplitude para equipes corporativas, traslados de aeroportos e viagens em grupo, com poltronas reclináveis, ar-condicionado e amplo bagageiro.
+            </p>
+            <div class="pt-3 border-t border-white/10">
+              <span class="text-[11px] font-semibold text-white block">Capacidade:</span>
+              <span class="text-xs text-zinc-300 font-sans">Equipes Corporativas &amp; Grupos</span>
+            </div>
+          </div>
+          <a
+            href="https://wa.me/5531988851520?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado%20para%20Vans%20Executivas%20com%20a%20PH%20Transfer."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white hover:text-black text-white text-[11px] uppercase tracking-[0.12em] font-medium flex items-center justify-between transition-all duration-300 group/btn"
+          >
+            <span>Solicite um orçamento personalizado</span>
+            <span class="text-zinc-400 group-hover/btn:text-black group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
+          </a>
+        </div>
+
+        <!-- Categoria 3: Ônibus e Micro-ônibus -->
+        <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="text-xs font-sans font-semibold text-zinc-400 uppercase tracking-widest">Categoria 03</span>
+            <h4 class="text-lg font-bold text-white">Ônibus &amp; Micro-ônibus</h4>
+            <p class="text-xs text-zinc-400 font-light leading-relaxed">
+              Soluções para grandes grupos, eventos, comitivas e deslocamentos coletivos com coordenação operacional pontual.
             </p>
             <div class="pt-3 border-t border-white/10">
               <span class="text-[11px] font-semibold text-white block">Capacidade:</span>
               <span class="text-xs text-zinc-300 font-sans">Grupos, Delegações e Eventos</span>
             </div>
           </div>
-        </div>
-
-      </div>
-
-      <!-- Galeria em Destaque dos Veículos em Operação Real (Ampliada & Nítida) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        
-        <!-- Card 1: Transfer Confins -->
-        <div class="rounded-3xl overflow-hidden border border-white/10 h-[380px] sm:h-[420px] relative group shadow-2xl bg-zinc-900/60">
-          <img 
-            src="assets/img/reais/transfer-confins-real.jpg?v=privacy2" 
-            alt="Transfer Confins em trajeto real na rodovia" 
-            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" 
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-black/70 backdrop-blur-md border border-white/10">
-            <span class="inline-block text-[10px] uppercase font-sans tracking-widest text-[#90E0EF] bg-[#023E8A]/40 border border-[#0077B6]/40 px-2.5 py-0.5 rounded font-semibold mb-1">Trajeto Real · CNF</span>
-            <span class="text-sm text-white font-bold block mt-0.5">Transfer Aeroporto Confins</span>
-            <span class="text-[11px] text-zinc-300 font-light mt-0.5 block">Sedan executivo com pontualidade e faixa preferencial.</span>
-          </div>
-        </div>
-
-        <!-- Card 2: Cabine & Amenidades -->
-        <div class="rounded-3xl overflow-hidden border border-white/10 h-[380px] sm:h-[420px] relative group shadow-2xl bg-zinc-900/60">
-          <img 
-            src="assets/img/reais/frota-cabine-amenidades-real.jpg" 
-            alt="Interior em couro nobre com cesta de amenidades e águas resfriadas" 
-            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" 
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-black/70 backdrop-blur-md border border-white/10">
-            <span class="inline-block text-[10px] uppercase font-sans tracking-widest text-[#90E0EF] bg-[#023E8A]/40 border border-[#0077B6]/40 px-2.5 py-0.5 rounded font-semibold mb-1">Padrão de Bordo</span>
-            <span class="text-sm text-white font-bold block mt-0.5">Cabine & Amenidades</span>
-            <span class="text-[11px] text-zinc-300 font-light mt-0.5 block">Snacks, água mineral resfriada e carregadores a bordo.</span>
-          </div>
-        </div>
-
-        <!-- Card 3: Veículo Blindado -->
-        <div class="rounded-3xl overflow-hidden border border-white/10 h-[380px] sm:h-[420px] relative group shadow-2xl bg-zinc-900/60">
-          <img 
-            src="assets/img/reais/frota-suv-volvo-blindado.jpg?v=privacy" 
-            alt="Veículo Blindado Executivo de Alta Segurança em Operação" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-            style="object-position: center 60%;"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-black/70 backdrop-blur-md border border-white/10">
-            <span class="inline-block text-[10px] uppercase font-sans tracking-widest text-[#90E0EF] bg-[#023E8A]/40 border border-[#0077B6]/40 px-2.5 py-0.5 rounded font-semibold mb-1">Segurança Máxima</span>
-            <span class="text-sm text-white font-bold block mt-0.5">Blindado Nível III-A</span>
-            <span class="text-[11px] text-zinc-300 font-light mt-0.5 block">Proteção balística e direção evasiva defensiva.</span>
-          </div>
-        </div>
-
-        <!-- Card 4: Morro do Chapéu / Resorts -->
-        <div class="rounded-3xl overflow-hidden border border-white/10 h-[380px] sm:h-[420px] relative group shadow-2xl bg-zinc-900/60">
-          <img 
-            src="assets/img/reais/hotel-luxury-morro-do-chapeu.jpg?v=privacy" 
-            alt="Atendimento em condomínios e resorts de alto padrão" 
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-            style="object-position: center 80%;"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-black/70 backdrop-blur-md border border-white/10">
-            <span class="inline-block text-[10px] uppercase font-sans tracking-widest text-[#90E0EF] bg-[#023E8A]/40 border border-[#0077B6]/40 px-2.5 py-0.5 rounded font-semibold mb-1">Hospitalidade de Luxo</span>
-            <span class="text-sm text-white font-bold block mt-0.5">Morro do Chapéu / Resorts</span>
-            <span class="text-[11px] text-zinc-300 font-light mt-0.5 block">Atendimento vip em hotéis, condomínios e eventos.</span>
-          </div>
+          <a
+            href="https://wa.me/5531988851520?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20personalizado%20para%20%C3%94nibus%20e%20Micro-%C3%B4nibus%20com%20a%20PH%20Transfer."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white hover:text-black text-white text-[11px] uppercase tracking-[0.12em] font-medium flex items-center justify-between transition-all duration-300 group/btn"
+          >
+            <span>Solicite um orçamento personalizado</span>
+            <span class="text-zinc-400 group-hover/btn:text-black group-hover/btn:translate-x-0.5 transition-all text-sm">→</span>
+          </a>
         </div>
 
       </div>
@@ -1651,127 +1616,132 @@
         </p>
       </div>
 
-      <!-- Grid Editorial de Fotos Reais (8 Registros Operacionais Autênticos) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <!-- Grid Editorial de Fotos Reais (Experiências & Operação Autêntica) -->
+      <div class="space-y-6 sm:space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
         
-        <!-- Card 1: Cliente Bilíngue / Inhotim -->
-        <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
-          <div class="relative h-72 sm:h-80 overflow-hidden">
-            <img 
-              src="assets/img/reais/cliente-bilingue-real.jpg" 
-              alt="Atendimento a cliente bilíngue e receptivo executivo para Inhotim" 
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-            <div class="absolute top-4 left-4">
-              <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
-                Receptivo Bilíngue
-              </span>
+          <!-- Card 1: City Tour Bilíngue em Inhotim -->
+          <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
+            <div class="relative h-72 sm:h-80 overflow-hidden">
+              <img 
+                src="assets/img/reais/cliente-bilingue-real.jpg" 
+                alt="City Tour Bilíngue em Inhotim - PH Transfer" 
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              <div class="absolute top-4 left-4">
+                <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
+                  City Tour Bilíngue
+                </span>
+              </div>
+            </div>
+            <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="text-base font-bold text-white">City Tour Bilíngue · Inhotim</h4>
+                <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
+                  Imersão no maior museu a céu aberto do mundo com atendimento bilíngue fluente, traslado executivo porta a porta e roteiro no seu ritmo.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
+                <span>Instituto Inhotim</span>
+                <span class="text-zinc-300 font-medium">Brumadinho / MG</span>
+              </div>
             </div>
           </div>
-          <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
-            <div>
-              <h4 class="text-base font-bold text-white">Recepção Internacional no Novotel</h4>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
-                Atendimento fluente e receptivo de alto padrão para executivos estrangeiros em viagem corporativa e passeios em Inhotim.
-              </p>
+
+          <!-- Card 2: City Tour Histórico em Ouro Preto -->
+          <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
+            <div class="relative h-72 sm:h-80 overflow-hidden">
+              <img 
+                src="assets/img/reais/city-tour-pampulha-real.jpg" 
+                alt="City Tour Histórico em Ouro Preto - PH Transfer" 
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              <div class="absolute top-4 left-4">
+                <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
+                  City Tour Histórico
+                </span>
+              </div>
             </div>
-            <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
-              <span>Destino: Inhotim & BH</span>
-              <span class="text-zinc-300 font-medium">Belo Horizonte / MG</span>
+            <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="text-base font-bold text-white">City Tour Histórico · Ouro Preto</h4>
+                <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
+                  Roteiro cultural pelas igrejas barrocas, museus e ladeiras históricas de Ouro Preto, com paradas sob medida e conforto executivo.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
+                <span>Ouro Preto / MG</span>
+                <span class="text-zinc-300 font-medium">Patrimônio Cultural</span>
+              </div>
             </div>
           </div>
+
+          <!-- Card 3: Mirante Serra do Curral -->
+          <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
+            <div class="relative h-72 sm:h-80 overflow-hidden">
+              <img 
+                src="assets/img/reais/city-tour-mirante-real.jpg?v=privacy" 
+                alt="Vista panorâmica na Serra do Curral em Belo Horizonte" 
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              <div class="absolute top-4 left-4">
+                <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
+                  Roteiro Panorâmico
+                </span>
+              </div>
+            </div>
+            <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="text-base font-bold text-white">Mirante · Serra do Curral</h4>
+                <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
+                  Experiência exclusiva em um dos mirantes mais privilegiados de Belo Horizonte, com vista 360° da capital em roteiro privativo.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
+                <span>Serra do Curral · BH</span>
+                <span class="text-zinc-300 font-medium">Vista 360° de BH</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Transporte Corporativo Blindado -->
+          <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
+            <div class="relative h-72 sm:h-80 overflow-hidden">
+              <img 
+                src="assets/img/reais/galeria-blindado-comboio.jpg?v=privacy" 
+                alt="Transporte Corporativo em Veículo Blindado - PH Transfer" 
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                style="object-position: center 60%;"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+              <div class="absolute top-4 left-4">
+                <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
+                  Transporte Corporativo
+                </span>
+              </div>
+            </div>
+            <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="text-base font-bold text-white">Transporte Corporativo Blindado</h4>
+                <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
+                  Mobilidade executiva em veículo blindado Nível III-A para diretorias, executivos e agendas empresariais com discrição e segurança total.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
+                <span>Nível III-A</span>
+                <span class="text-zinc-300 font-medium">Corporativo</span>
+              </div>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Card 2: City Tour Pampulha -->
-        <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
-          <div class="relative h-72 sm:h-80 overflow-hidden">
-            <img 
-              src="assets/img/reais/city-tour-pampulha-real.jpg" 
-              alt="City Tour na Igrejinha da Pampulha Belo Horizonte" 
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-            <div class="absolute top-4 left-4">
-              <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
-                City Tour Histórico
-              </span>
-            </div>
-          </div>
-          <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
-            <div>
-              <h4 class="text-base font-bold text-white">Igreja São Francisco de Assis</h4>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
-                Circuito cultural e turístico completo pela Pampulha, com paradas guiadas e todo o conforto de um sedã executivo climatizado.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
-              <span>Conjunto Arquitetônico da Pampulha</span>
-              <span class="text-zinc-300 font-medium">Patrimônio UNESCO</span>
-            </div>
-          </div>
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
 
-        <!-- Card 3: Mirante Morro dos Veados -->
-        <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
-          <div class="relative h-72 sm:h-80 overflow-hidden">
-            <img 
-              src="assets/img/reais/city-tour-mirante-real.jpg?v=privacy" 
-              alt="Vista panorâmica da Serra do Curral no Mirante Morro dos Veados" 
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-            <div class="absolute top-4 left-4">
-              <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
-                Roteiro Panorâmico
-              </span>
-            </div>
-          </div>
-          <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
-            <div>
-              <h4 class="text-base font-bold text-white">Mirante Morro dos Veados</h4>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
-                Uma das vistas mais exclusivas da capital mineira e da Serra do Curral, em rotas personalizadas para quem quer vivenciar o melhor de BH.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
-              <span>Serra do Curral</span>
-              <span class="text-zinc-300 font-medium">Vista 360° de BH</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4: Transporte Blindado Convoy (Foto Única) -->
-        <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
-          <div class="relative h-72 sm:h-80 overflow-hidden">
-            <img 
-              src="assets/img/reais/galeria-blindado-comboio.jpg?v=privacy" 
-              alt="Comboio de Veículos Blindados e Executivos em Operação Privativa" 
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-              style="object-position: center 60%;"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-            <div class="absolute top-4 left-4">
-              <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
-                Comboio & Blindados
-              </span>
-            </div>
-          </div>
-          <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
-            <div>
-              <h4 class="text-base font-bold text-white">Comboio de Segurança e Comitivas</h4>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
-                Logística integrada de segurança para diretorias e autoridades em comboio operacional coordenado com proteção balística e discrição total.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
-              <span>Proteção Máxima</span>
-              <span class="text-zinc-300 font-medium">Missões Corporativas</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5: Recepção Corporativa Hoteleira (Foto Única) -->
+          <!-- Card 5: Recepção Corporativa Hoteleira (Foto Única) -->
         <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
           <div class="relative h-72 sm:h-80 overflow-hidden">
             <img 
@@ -1801,31 +1771,31 @@
           </div>
         </div>
 
-        <!-- Card 6: Pedro Henrique em Atendimento -->
+        <!-- Card 6: Transfer Aeroporto Confins -->
         <div class="glass-panel rounded-3xl overflow-hidden border border-white/10 group flex flex-col">
           <div class="relative h-72 sm:h-80 overflow-hidden">
             <img 
-              src="assets/img/reais/pedro-henrique-executivo-1.jpg" 
-              alt="Pedro Henrique Rabelo em postura executiva com traje alinhado" 
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+              src="assets/img/reais/transfer-confins-real.jpg?v=privacy2" 
+              alt="Transfer Executivo Aeroporto Internacional de Confins - PH Transfer" 
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
             <div class="absolute top-4 left-4">
               <span class="text-[10px] uppercase font-sans tracking-widest font-semibold text-[#90E0EF] bg-[#023E8A]/40 px-3 py-1 rounded-full border border-[#0077B6]/40 backdrop-blur-md">
-                Padrão Executivo
+                Aeroportos · CNF
               </span>
             </div>
           </div>
           <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
             <div>
-              <h4 class="text-base font-bold text-white">Apresentação Pessoal Impecável</h4>
+              <h4 class="text-base font-bold text-white">Transfer Aeroporto de Confins</h4>
               <p class="text-xs text-zinc-400 font-light leading-relaxed mt-1">
-                Traje social alinhado, pontualidade britânica, postura cortês e atenção aos detalhes desde o embarque até a entrega no destino.
+                Pontualidade no embarque e desembarque com monitoramento de voo e acesso às faixas exclusivas do MOVE até o terminal.
               </p>
             </div>
             <div class="pt-4 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
-              <span>Pedro Henrique Rabelo</span>
-              <span class="text-zinc-300 font-medium">Fundador & Operação</span>
+              <span>BH ↔ Confins</span>
+              <span class="text-zinc-300 font-medium">Atendimento 24h</span>
             </div>
           </div>
         </div>
@@ -1889,6 +1859,7 @@
           </div>
         </div>
 
+        </div>
       </div>
 
       <!-- Botão para Galeria Completa de Fotos e Vídeos -->
@@ -1993,130 +1964,88 @@
 
       </div>
 
-      <!-- Bloco de Valores Oficiais em Grid Horizontal Balanceado -->
-      <div class="pt-12 sm:pt-16 border-t border-white/5 space-y-8">
+      <!-- Bloco Compacto: Otimização de Tempo na Faixa Exclusiva do MOVE -->
+      <div class="pt-10 sm:pt-12 border-t border-white/5 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div class="inline-flex items-center gap-3">
-              <span class="w-4 h-[1.5px] bg-white/60"></span>
-              <span class="text-xs font-semibold uppercase tracking-[0.25em] text-zinc-400">A Base de Cada Decisão</span>
+              <span class="w-4 h-[1.5px] bg-[#90E0EF]/70"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.25em] text-[#90E0EF]">Mobilidade Inteligente · BRT/MOVE</span>
             </div>
             <h3 class="text-2xl sm:text-3xl font-normal text-white tracking-tight mt-2">
-              Nossos <span class="font-serif-italic font-normal">Valores</span>
+              Otimização de tempo na <span class="font-serif-italic font-normal">Faixa do MOVE</span>
             </h3>
           </div>
           <p class="text-xs sm:text-sm text-zinc-400 max-w-md font-light">
-            Princípios que orientam cada atendimento, escolha de rota e padrão de conduta da equipe PH Transfer.
+            Como táxi oficial credenciado, utilizamos as pistas exclusivas do MOVE para evitar retenções e garantir trajetos mais rápidos em BH.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           
-          <!-- 01. Confiança -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-white/20 transition-all duration-300 group flex flex-col justify-between">
+          <!-- 01. Pistas Exclusivas -->
+          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-[#0077B6]/40 transition-all duration-300 group flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-sans font-semibold text-zinc-400 tracking-widest">01</span>
-                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:bg-white/10 transition-colors">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                <span class="text-[11px] font-sans font-semibold text-[#90E0EF] tracking-widest">01</span>
+                <div class="w-8 h-8 rounded-lg bg-[#023E8A]/30 border border-[#0077B6]/30 flex items-center justify-center text-[#90E0EF] group-hover:bg-[#023E8A]/50 transition-colors">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                   </svg>
                 </div>
               </div>
-              <h4 class="text-lg font-bold text-white tracking-tight">Confiança</h4>
+              <h4 class="text-base font-bold text-white tracking-tight">Acesso às Pistas Exclusivas</h4>
               <p class="text-xs text-zinc-400 font-light leading-relaxed">
-                Relações transparentes e duradouras valorizando a confiança depositada em nós por cada passageiro.
+                Por sermos táxis oficiais credenciados, temos permissão legal para trafegar nas faixas exclusivas do BRT/MOVE — mantendo fluxo contínuo mesmo nos trechos mais carregados de Belo Horizonte.
               </p>
+            </div>
+            <div class="pt-3 mt-4 border-t border-white/10">
+              <span class="text-[10px] uppercase tracking-wider font-semibold text-[#90E0EF] block">Corredores estratégicos:</span>
+              <span class="text-xs text-zinc-300 font-light">Av. Antônio Carlos · Cristiano Machado · Pedro I</span>
             </div>
           </div>
 
-          <!-- 02. Comprometimento -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-white/20 transition-all duration-300 group flex flex-col justify-between">
+          <!-- 02. Menos Tempo no Trânsito -->
+          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-[#0077B6]/40 transition-all duration-300 group flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-sans font-semibold text-zinc-400 tracking-widest">02</span>
-                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:bg-white/10 transition-colors">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <span class="text-[11px] font-sans font-semibold text-[#90E0EF] tracking-widest">02</span>
+                <div class="w-8 h-8 rounded-lg bg-[#023E8A]/30 border border-[#0077B6]/30 flex items-center justify-center text-[#90E0EF] group-hover:bg-[#023E8A]/50 transition-colors">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
               </div>
-              <h4 class="text-lg font-bold text-white tracking-tight">Comprometimento</h4>
+              <h4 class="text-base font-bold text-white tracking-tight">Agilidade em Horários de Pico</h4>
               <p class="text-xs text-zinc-400 font-light leading-relaxed">
-                Levamos a sério os horários, as necessidades e as expectativas de cada passageiro com pontualidade britânica.
+                Nos momentos de trânsito intenso, cada minuto faz diferença. A pista exclusiva evita retenções severas, garantindo embarques tranquilos em Confins e Pampulha e chegadas sem atrasos.
               </p>
+            </div>
+            <div class="pt-3 mt-4 border-t border-white/10">
+              <span class="text-[10px] uppercase tracking-wider font-semibold text-[#90E0EF] block">Ganho operacional:</span>
+              <span class="text-xs text-zinc-300 font-light">Menos tempo parado em congestionamentos</span>
             </div>
           </div>
 
-          <!-- 03. Excelência -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-white/20 transition-all duration-300 group flex flex-col justify-between">
+          <!-- 03. Previsibilidade de Chegada -->
+          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-[#0077B6]/40 transition-all duration-300 group flex flex-col justify-between">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-sans font-semibold text-zinc-400 tracking-widest">03</span>
-                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:bg-white/10 transition-colors">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                <span class="text-[11px] font-sans font-semibold text-[#90E0EF] tracking-widest">03</span>
+                <div class="w-8 h-8 rounded-lg bg-[#023E8A]/30 border border-[#0077B6]/30 flex items-center justify-center text-[#90E0EF] group-hover:bg-[#023E8A]/50 transition-colors">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
               </div>
-              <h4 class="text-lg font-bold text-white tracking-tight">Excelência</h4>
+              <h4 class="text-base font-bold text-white tracking-tight">Previsibilidade na Agenda</h4>
               <p class="text-xs text-zinc-400 font-light leading-relaxed">
-                Buscamos qualidade absoluta em cada detalhe, desde o primeiro contato de agendamento até a chegada ao destino.
+                Acompanhamento de tráfego em tempo real combinado às faixas exclusivas e vias expressas (como a Linha Verde), entregando precisão de horário do embarque ao destino final.
               </p>
             </div>
-          </div>
-
-          <!-- 04. Respeito -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-white/20 transition-all duration-300 group flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-sans font-semibold text-zinc-400 tracking-widest">04</span>
-                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:bg-white/10 transition-colors">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
-                </div>
-              </div>
-              <h4 class="text-lg font-bold text-white tracking-tight">Respeito</h4>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed">
-                Valorizamos cada pessoa, sua individualidade, sua privacidade, seu tempo e suas necessidades singulares.
-              </p>
-            </div>
-          </div>
-
-          <!-- 05. Inovação -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-white/20 transition-all duration-300 group flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-sans font-semibold text-zinc-400 tracking-widest">05</span>
-                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:bg-white/10 transition-colors">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </div>
-              </div>
-              <h4 class="text-lg font-bold text-white tracking-tight">Inovação</h4>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed">
-                Atentos às novas tecnologias e transformações para aprimorar constantemente a conveniência de nossos serviços.
-              </p>
-            </div>
-          </div>
-
-          <!-- 06. Personalização -->
-          <div class="glass-panel p-6 rounded-2xl border border-white/5 hover:border-white/20 transition-all duration-300 group flex flex-col justify-between">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-sans font-semibold text-zinc-400 tracking-widest">06</span>
-                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:bg-white/10 transition-colors">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                  </svg>
-                </div>
-              </div>
-              <h4 class="text-lg font-bold text-white tracking-tight">Personalização</h4>
-              <p class="text-xs text-zinc-400 font-light leading-relaxed">
-                Entendemos que cada viagem é única e adaptamos nosso atendimento, comodidades de bordo e rota à ocasião.
-              </p>
+            <div class="pt-3 mt-4 border-t border-white/10">
+              <span class="text-[10px] uppercase tracking-wider font-semibold text-[#90E0EF] block">Padrão de rota:</span>
+              <span class="text-xs text-zinc-300 font-light">Roteirização inteligente · Atendimento 24h</span>
             </div>
           </div>
 
@@ -2445,38 +2374,77 @@
     <!-- Divisor Fluido Superior -->
     <div class="section-divider-fluid"></div>
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-10 relative z-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 relative z-10">
       
-      <div class="space-y-4 max-w-3xl mx-auto">
-        <span class="text-xs uppercase tracking-[0.25em] font-semibold text-blue-300/80">Experiência & Conversão</span>
+      <div class="space-y-4 max-w-5xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.25em] font-semibold text-blue-300/80">Experiência &amp; Conversão</span>
         <h2 class="text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-tight">
-          Seu próximo destino merece uma <span class="font-serif-italic font-normal">experiência à altura.</span>
+          Seu próximo destino merece uma<br />
+          <span class="font-serif-italic font-normal">experiência à altura.</span>
         </h2>
         <p class="text-base sm:text-lg text-zinc-300 font-light leading-relaxed max-w-2xl mx-auto pt-2">
           Não é ir do ponto A ao ponto B. É viver cada minuto do trajeto. Quando você está dentro de um carro com o padrão PH Transfer, o deslocamento deixa de ser apenas deslocamento: vira pausa, vira preparo, vira experiência.
         </p>
       </div>
 
-      <!-- Tagline Oficial -->
-      <div class="py-3 px-6 rounded-full border border-white/20 bg-black/60 backdrop-blur-md inline-block shadow-2xl">
-        <span class="text-xs sm:text-sm font-medium tracking-wide text-zinc-200">
-          PH Transfer — Mais que transporte. Uma experiência em cada trajeto.
-        </span>
-      </div>
+      <!-- Quadro Interativo de Orçamento Rápido -->
+      <form id="quote-form" class="max-w-3xl mx-auto text-left rounded-3xl border border-white/15 bg-black/60 backdrop-blur-xl p-6 sm:p-8 shadow-2xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#90E0EF] block">Orçamento Personalizado</span>
+            <h3 class="text-lg font-medium text-white">Informe os detalhes da sua viagem</h3>
+          </div>
+          <span class="text-xs text-zinc-400 font-light">PH Transfer — Atendimento 24h</span>
+        </div>
 
-      <!-- Botões de Ação Principais -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-        <a href="https://wa.me/5531988851520?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20com%20a%20PH%20Transfer." target="_blank" rel="noopener noreferrer" class="btn-primary px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider flex items-center justify-center gap-2.5 shadow-2xl w-full sm:w-auto">
-          <svg class="w-4 h-4 text-emerald-600 fill-current" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.585 1.761.895 2.796.896h.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.767-5.769-5.783zm3.393 8.307c-.144.405-.837.774-1.17.824-.312.045-.634.055-1.92-.477-1.52-.625-2.5-2.18-2.576-2.28-.076-.101-.617-.822-.617-1.568 0-.746.39-.112.528-.261.138-.149.301-.186.402-.186.101 0 .202.001.291.005.093.005.218-.035.341.261.127.306.435 1.059.473 1.136.038.077.064.167.013.268-.051.101-.077.164-.153.253-.076.089-.16.198-.228.266-.076.076-.156.16-.067.312.089.152.395.651.848 1.055.584.52 1.077.682 1.229.758.152.076.241.064.33-.038.089-.101.381-.444.483-.596.101-.152.203-.127.341-.076.138.051.875.412 1.027.488.152.076.253.114.291.177.038.064.038.368-.106.773z"/>
-          </svg>
-          <span>Solicitar meu orçamento pelo WhatsApp</span>
-        </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="quote-origin" class="text-[11px] uppercase tracking-wider text-zinc-300 font-medium block">Origem</label>
+            <input id="quote-origin" type="text" required placeholder="Ex: Aeroporto de Confins, Hotel..." class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#48CAE4] transition-colors" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="quote-destination" class="text-[11px] uppercase tracking-wider text-zinc-300 font-medium block">Destino</label>
+            <input id="quote-destination" type="text" required placeholder="Ex: Savassi, Inhotim, Ouro Preto..." class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#48CAE4] transition-colors" />
+          </div>
+        </div>
 
-        <a href="mailto:contato.phtransfer@gmail.com" class="btn-ghost px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider flex items-center justify-center gap-2 w-full sm:w-auto">
-          <span>contato.phtransfer@gmail.com</span>
-        </a>
-      </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="space-y-1.5">
+            <label for="quote-date" class="text-[11px] uppercase tracking-wider text-zinc-300 font-medium block">Data</label>
+            <input id="quote-date" type="date" class="w-full px-3.5 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white focus:outline-none focus:border-[#48CAE4] transition-colors [color-scheme:dark]" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="quote-time" class="text-[11px] uppercase tracking-wider text-zinc-300 font-medium block">Horário</label>
+            <input id="quote-time" type="time" class="w-full px-3.5 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white focus:outline-none focus:border-[#48CAE4] transition-colors [color-scheme:dark]" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="quote-passengers" class="text-[11px] uppercase tracking-wider text-zinc-300 font-medium block">Passageiros</label>
+            <input id="quote-passengers" type="number" min="1" max="50" value="1" class="w-full px-3.5 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white focus:outline-none focus:border-[#48CAE4] transition-colors" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="quote-luggage" class="text-[11px] uppercase tracking-wider text-zinc-300 font-medium block">Malas</label>
+            <input id="quote-luggage" type="number" min="0" max="50" value="1" class="w-full px-3.5 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white focus:outline-none focus:border-[#48CAE4] transition-colors" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="quote-flight" class="text-[11px] uppercase tracking-wider text-zinc-300 font-medium block">Informações do Voo <span class="text-zinc-500 normal-case">(opcional)</span></label>
+          <input id="quote-flight" type="text" placeholder="Ex: Companhia aérea, número do voo ou observações" class="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#48CAE4] transition-colors" />
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <button type="submit" class="btn-primary px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider flex items-center justify-center gap-2.5 shadow-2xl w-full sm:w-auto cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-600 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.585 1.761.895 2.796.896h.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.767-5.769-5.783zm3.393 8.307c-.144.405-.837.774-1.17.824-.312.045-.634.055-1.92-.477-1.52-.625-2.5-2.18-2.576-2.28-.076-.101-.617-.822-.617-1.568 0-.746.39-.112.528-.261.138-.149.301-.186.402-.186.101 0 .202.001.291.005.093.005.218-.035.341.261.127.306.435 1.059.473 1.136.038.077.064.167.013.268-.051.101-.077.164-.153.253-.076.089-.16.198-.228.266-.076.076-.156.16-.067.312.089.152.395.651.848 1.055.584.52 1.077.682 1.229.758.152.076.241.064.33-.038.089-.101.381-.444.483-.596.101-.152.203-.127.341-.076.138.051.875.412 1.027.488.152.076.253.114.291.177.038.064.038.368-.106.773z"/>
+            </svg>
+            <span>Solicitar meu orçamento pelo WhatsApp</span>
+          </button>
+
+          <a href="mailto:contato.phtransfer@gmail.com" class="btn-ghost px-7 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider flex items-center justify-center gap-2 w-full sm:w-auto">
+            <span>contato.phtransfer@gmail.com</span>
+          </a>
+        </div>
+      </form>
 
     </div>
   </section>
@@ -2600,6 +2568,6 @@
     }
   </script>
   <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
