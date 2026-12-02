@@ -617,4 +617,21 @@ document.addEventListener('DOMContentLoaded', () => {
     pedroVideo.addEventListener('click', toggleVideoSound);
     updateSoundUI();
   }
+
+  // 11. Botão Voltar ao Topo
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+  if (backToTopBtn) {
+    const toggleBackToTop = () => {
+      const show = window.scrollY > 400;
+      backToTopBtn.classList.toggle('opacity-0', !show);
+      backToTopBtn.classList.toggle('pointer-events-none', !show);
+      backToTopBtn.classList.toggle('translate-y-2', !show);
+    };
+
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    toggleBackToTop();
+  }
 });
